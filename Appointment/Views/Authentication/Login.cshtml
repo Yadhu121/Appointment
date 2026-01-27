@@ -1,0 +1,167 @@
+﻿@model LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<style>
+    body {
+        background-color: #ffffff;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    .login-container {
+        max-width: 450px;
+        margin: 60px auto;
+        padding: 40px;
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(138, 43, 226, 0.1);
+    }
+
+    h2 {
+        color: #8a2be2;
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 30px;
+        text-align: center;
+    }
+
+    .message {
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+        text-align: center;
+        font-size: 14px;
+    }
+
+    .success {
+        background-color: #f0e6ff;
+        color: #6a0dad;
+        border: 1px solid #8a2be2;
+    }
+
+    .error {
+        background-color: #ffe6f0;
+        color: #c41e3a;
+        border: 1px solid #ff69b4;
+    }
+
+    .form-group {
+        margin-bottom: 24px;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+        width: 100%;
+        padding: 12px 16px;
+        border: 2px solid #e8e8e8;
+        border-radius: 8px;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        box-sizing: border-box;
+        background-color: #fafafa;
+    }
+
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #8a2be2;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.1);
+        }
+
+    input::placeholder {
+        color: #999;
+    }
+
+    button[type="submit"] {
+        width: 100%;
+        padding: 14px;
+        background-color: #8a2be2;
+        color: #ffffff;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+    }
+
+        button[type="submit"]:hover {
+            background-color: #7209b7;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(138, 43, 226, 0.3);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+
+    .create-account-link {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        color: #8a2be2;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+
+        .create-account-link:hover {
+            color: #7209b7;
+            text-decoration: underline;
+        }
+
+    .error-list {
+        margin-top: 20px;
+    }
+
+        .error-list p {
+            color: #c41e3a;
+            font-size: 13px;
+            margin: 6px 0;
+            padding: 8px 12px;
+            background-color: #ffe6f0;
+            border-left: 3px solid #c41e3a;
+            border-radius: 4px;
+        }
+</style>
+
+<div class="login-container">
+    <h2>Login</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="message success">@TempData["Success"]</div>
+    }
+
+    <form method="post">
+        @Html.AntiForgeryToken()
+
+        <div class="form-group">
+            <input asp-for="Email" placeholder="Email" />
+        </div>
+
+        <div class="form-group">
+            <input asp-for="Password" type="password" placeholder="Password" />
+        </div>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <a asp-controller="Authentication" asp-action="Register" class="create-account-link">Create account</a>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="error-list">
+            @foreach (var err in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <p>@err.ErrorMessage</p>
+            }
+        </div>
+    }
+</div>
